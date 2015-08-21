@@ -1,34 +1,34 @@
-**Introduction**
+### **Introduction**
 
-This plugin can be considered an upgrade of the already existing and very good photo2shape plugin (http://hub.qgis.org/projects/photo2shape), developed by Alexander Bruy. The Geotag and import photos plugin was developed by Alexander Bruy and funded/designed by Giovanni Manghi (NaturalGIS, http://www.naturalgis.pt/) and Lolita Bizzarri (Museo Regionale di Scienze Naturali della Valle d'Aosta, http://www.museoscienze.it/) to respond to a specific task: manage, display and analyze photos obtained from photo-trapping (http://en.wikipedia.org/wiki/Camera_trap) surveys of wildlife. This doesn't means that the plugin can't be used for other purposes as it is pretty flexible moreover the result of imported tagged and geo-tagged photos do integrate nicely with other QGIS tools.
+This QGIS plugin can be considered an upgrade of the already existing and very good photo2shape plugin (http://hub.qgis.org/projects/photo2shape), developed by Alexander Bruy. The "Geotag and import photos" plugin was developed by Alexander Bruy and funded/designed by Giovanni Manghi (NaturalGIS, http://www.naturalgis.pt/) and Lolita Bizzarri (Museo Regionale di Scienze Naturali della Valle d'Aosta, http://www.museoscienze.it/)for a specific task: manage, display and analyse photos obtained from photo-trapping (http://en.wikipedia.org/wiki/Camera_trap) surveys of wildlife. This doesn't mean that the plugin can't be used for other purposes: it is pretty flexible and the result of imported tagged and geo-tagged photos do integrate nicely with other QGIS tools.
 
-**Requirements**
+### **Requirements**
 
-The tool is normal python plugin that can be installed trough the Quantum GIS plugin installer tool. The Geo-Tagging and Tagging capabilities rely on an external software called exiftool (http://www.sno.phy.queensu.ca/~phil/exiftool/), freely available for all platforms. On Ubuntu linux "exiftool" is available by installing the package libimage-exiftool-perl.
+The tool is normal python plugin that can be installed trough the QGIS plugin installer/manager. The Geo-Tagging and Tagging capabilities rely on an external software called _exiftool_ (http://www.sno.phy.queensu.ca/~phil/exiftool/), freely available for all major platforms. On Ubuntu GNU/Linux "exiftool" is available by installing the package _libimage-exiftool-perl_.
 
-**Configuring the plugin**
+### **Configuring the plugin**
 
-Once installed the plugin adds a new entry in the Quantum GIS vector menu ("Geotag and import photos") and a new toolbar with 3 icons as shortcuts for different tools:
+Once installed the plugin adds a new entry in the QGIS vector menu (called "Geotag and import photos") and a new toolbar with three icons as shortcuts for different tools:
 
 * GeoTag photos
 * Tag photos
 * Import photos
 
-Before starting Geotagging and Tagging photos we need to tell the plugin where the exiftool program executable is located. Under Linux, if we installed exiftool using a package manager, this step should not be necessary, while under OsX and Windows it would be pretty much mandatory.
+Before starting geotagging and tagging photos is needed to tell the plugin where the _exiftool_ program executable is located. Under GNU/Linux, if we installed _exiftool_ using a package manager, this step should not be necessary, while under OsX and MS Windows is mandatory.
 
-Open the Vector -> Geotag and import photos -> Settings menu and in the resulting dialog set the appropriate path to the folder where exiftool is located
+Open the **Vector -> Geotag and import photos -> Settings** menu and in the resulting dialog set the appropriate path to the folder where _exiftool_ is located
 
-**Note:** For MS Windows is suggested to download the standalone version (that do not requires any dependency and no installation at all) and then rename the file name to exiftool.exe to allow using its use from the command line. See: http://www.sno.phy.queensu.ca/~phil/exiftool/
+**Note:** For MS Windows is suggested to download the standalone version (that do not requires any dependency and no installation at all) and then rename the executable to "exiftool.exe" to allow using its use from the command line. See: http://www.sno.phy.queensu.ca/~phil/exiftool/
 
 **GeoTag photos**
 
-Now we can GeoTag photos: the tool recursively scan directories and sub-directories so it is not required to have all the photos in the same folder. Anyway all the photos in the same folder (and subfolders) will be tagged with the same coordinates.
+The tool recursively scan directories and sub-directories so it is not required to have all the photos in the same folder. Anyway all the photos in the same folder (and subfolders) will be tagged with the same coordinate.
 
-It is possible to GeoTag multiple folders in one step, and each folder must be associated with the coordinate (in latitude/longitude) to be given to photos. Coordinates can be entered manually or it is possible to use a point vector layer loaded in Quantum GIS: the tool can populate (by hitting the populate table button) the table with the points coordinates and a label (obviously taken from the point layer table of attributes)
+It is possible to geotag multiple folders in one step, and each folder must be associated with the coordinate (in latitude/longitude, decimal degrees) to be given to photos. Coordinates can be entered manually or it is possible to use the ones of a point vector layer loaded in the QGIS project: the tool will populate (by hitting the "populate" table button) the table with the points coordinates and a label (taken from the point layer table of attributes)
 
 When the "rename geotagged files" is unselected the plugin makes a copy of the photos as "filename_original" then it geotags the photos without changing their names.
 
-When the "rename geotagged files" is selected the plugin makes a copy of the photos as "filename_original" then it geotags the photos renaming them: the chosen schema is folder1_folder2_date_hour_progressivenumber, where
+When the "rename geotagged files" is selected the plugin makes a copy of the photos as "filename_original" then it geotags the photos renaming them: the chosen schema is **folder1_folder2_date_hour_progressivenumber**, where
 
 **folder1, folder2, ...:** are the folder names where the photos are contained (the "top" folder is the one where the option "path to folder" points)
 
@@ -36,9 +36,9 @@ When the "rename geotagged files" is selected the plugin makes a copy of the pho
 
 **progressivenumber:** self explanatory
 
-**Tag photos**
+### **Tag photos**
 
-The plugin allows to write/rewrite into photos both standard EXIF tags and also custom tags.
+The plugin allows to write/rewrite into photos both standard **EXIF** tags and also custom tags.
 
 The dialog is very similar to the previous one and it works also in a very similar way, by tagging recursively all the photos inside a folder and its subfolders.
 
@@ -48,7 +48,7 @@ In this case the table must populated by hand, by:
 * entering the tag name
 * entering the tag value
 
-The tag names and values can also be chosen using a dropdown populated with the values inside of columns of the table of attributes of a vector layer added to the Quantum GIS project.
+The tag names and values can also be chosen using a dropdown populated with the values inside of columns of the table of attributes of a vector layer added to the QGIS project.
 
 If the tag name is a standard EXIF one, then the plugin does not need any further configuration. The list of standard EXIF tags is available here
 
@@ -62,30 +62,32 @@ http://www.sno.phy.queensu.ca/~phil/exiftool/config.html
 
 An example exiftool config file is available inside of the folder where the "Geotag and import photos" was installed. It looks like this:
 
-`%Image::ExifTool::UserDefined = (`
-    `# All EXIF tags are added to the Main table, and WriteGroup is used to`
-    `# specify where the tag is written (default is ExifIFD if not specified):`
-    `'Image::ExifTool::Exif::Main' => {`
-        `0xd000 => {`
-            `Name => 'Specie',`
-            `Writable => 'string',`
-            `WriteGroup => 'IFD0',`
-        `},`
-        `# add more user-defined EXIF tags here...`
-    `},`
-`);`
 
-`#------------------------------------------------------------------------------`
-`1;  #end`
+    %Image::ExifTool::UserDefined = (
+        # All EXIF tags are added to the Main table, and WriteGroup is used to
+        # specify where the tag is written (default is ExifIFD if not specified):
+        'Image::ExifTool::Exif::Main' => {
+            0xd000 => {
+                Name => 'Specie',
+                Writable => 'string',
+                WriteGroup => 'IFD0',
+            },
+            # add more user-defined EXIF tags here...
+        },
+    );
+    
+    #------------------------------------------------------------------------------
+    1;  #end
 
 This specific config file will allow to write a custom tag called Specie as a string value. Exiftool config files can be adapted to allow write more then 1 custom tags at the same time.
-Where to place/How to use the exiftool config file
+
+**Where to place/How to use the exiftool config file**
 
 A exiftool config file can be placed/used in different ways:
 
 * By selecting a config file from within the "Tag photos" dialog
-* By selecting/configuring one in Vector -> Geotag and import photos -> Settings
-* By placing it in the home folder of your user (tipically for Linux and OsX machines). In this case to work the file must be named exactly .ExifTool_config
+* By selecting/configuring one in **Vector -> Geotag and import photos -> Settings**
+* By placing it in the home folder of your user (typically for GNU/Linux and OsX machines). In this case to work the file must be named exactly _.ExifTool_config_
 
 Rationale:
 
@@ -93,7 +95,7 @@ If a config file is specified in the "tag photos" dialog (1) then it will be use
 
 **Import photos**
 
-The last tool is the one that allows the use to import geo-tagged photos as a point vector layer (in shapefile format) inside a Quantum GIS project. The tool is pretty straightforward to use, as it is just necessary to specify the folder that contains the photos to be imported (the tool will scan also subfolders) and the name of to give to the resulting point vector layer.
+The last tool is the one that allows the use to import geo-tagged photos as a point vector layer (in shapefile format) inside a QGIS project. The tool is pretty straightforward to use, as it is just necessary to specify the folder that contains the photos to be imported (the tool will scan also subfolders) and the name of to give to the resulting point vector layer.
 
 Interesting features of this tool:
 
@@ -104,18 +106,14 @@ along the process in the table of attributes of the resulting point vector layer
 
 **IMPORTANT**
 
-Shapefiles column names are by format design always limited to 10 chars maximum, so while importing EXIF tags this can result in trucated names.
+Shapefiles column names are by format design always limited to 10 chars maximum, so while importing EXIF tags this can result in truncated names.
 
 **Styling with QGIS**
 
-All the imported photos that were tagged with the very same coordinate will render in Quantum GIS as overlapped points. Applying a standard symbology would not be very useful as the points would be rendered as a cluster of overlapped symbols.
+All the imported photos that were tagged with the very same coordinate will render in QGIS as overlapped points. Applying a standard symbology would not be very useful as the points would be rendered as a cluster of overlapped symbols.
 
-Fortunately Quantum GIS has two nice adavanced symbology renderers that are very handy in such situations: they are called the rule based renderer and the point displacement renderer. Please refer to the Quantum GIS user manual (http://download.osgeo.org/qgis/doc/manual/qgis-1.7.0_user_guide_en.pdf) to see how to use such symbology engines and to obtain results as the following ones:
+Fortunately QGIS has two nice adavanced symbology renderers that are very handy in such situations: they are called the rule based renderer and the point displacement renderer. Please refer to the Quantum GIS user manual to see how to use such symbology modes and to obtain the best results.
 
-**Integration with other Quantum GIS tools and other external plugins**
+**Integration with other QGIS tools**
 
-The result of the imported geotagged photos (a point vector layer) integrate nicely with other Quantum GIS tools, like the EViS Event Viewer tool, or even with other third party tools like the Time Manager plugin
-
-**EVIS:**
-
-**Time Manager (see the video linked to the image below):**
+The result of the imported geotagged photos (a point vector layer) integrate nicely with other QGIS tools, like the EViS Event Viewer tool, or even with other third party tools like the Time Manager plugin.
