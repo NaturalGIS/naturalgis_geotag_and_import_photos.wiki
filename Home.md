@@ -20,7 +20,7 @@ Open the **Vector -> Geotag and import photos -> Settings** menu and in the resu
 
 **Note:** For MS Windows is suggested to download the standalone version (that do not requires any dependency and no installation at all) and then rename the executable to "exiftool.exe" to allow using its use from the command line. See: http://www.sno.phy.queensu.ca/~phil/exiftool/
 
-**GeoTag photos**
+### **GeoTag photos**
 
 The tool recursively scan directories and sub-directories so it is not required to have all the photos in the same folder. Anyway all the photos in the same folder (and subfolders) will be tagged with the same coordinate.
 
@@ -93,7 +93,7 @@ Rationale:
 
 If a config file is specified in the "tag photos" dialog (1) then it will be used, and will override (2) if defined. If there is no local config file, then plugin will use global config from plugin settings. And finally, if there is no global config exiftool will use the config file available in the "home" directory, if exists.
 
-**Import photos**
+### **Import photos**
 
 The last tool is the one that allows the use to import geo-tagged photos as a point vector layer (in shapefile format) inside a QGIS project. The tool is pretty straightforward to use, as it is just necessary to specify the folder that contains the photos to be imported (the tool will scan also subfolders) and the name of to give to the resulting point vector layer.
 
@@ -108,12 +108,12 @@ along the process in the table of attributes of the resulting point vector layer
 
 Shapefiles column names are by format design always limited to 10 chars maximum, so while importing EXIF tags this can result in truncated names.
 
-**Styling with QGIS**
+### **Styling with QGIS**
 
 All the imported photos that were tagged with the very same coordinate will render in QGIS as overlapped points. Applying a standard symbology would not be very useful as the points would be rendered as a cluster of overlapped symbols.
 
 Fortunately QGIS has two nice adavanced symbology renderers that are very handy in such situations: they are called the rule based renderer and the point displacement renderer. Please refer to the Quantum GIS user manual to see how to use such symbology modes and to obtain the best results.
 
-**Integration with other QGIS tools**
+### **Integration with other QGIS tools**
 
 The result of the imported geotagged photos (a point vector layer) integrate nicely with other QGIS tools, like the EViS Event Viewer tool, or even with other third party tools like the Time Manager plugin.
