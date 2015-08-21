@@ -1,13 +1,13 @@
-### **Introduction**
+# Geotag and Import Photos
+A QGIS plugin to tag and geo-tag photos (and import them as point layer)
 
+### Introduction
 This QGIS plugin can be considered an upgrade of the already existing and very good photo2shape plugin (http://hub.qgis.org/projects/photo2shape), developed by Alexander Bruy. The "Geotag and import photos" plugin was developed by Alexander Bruy and funded/designed by Giovanni Manghi (NaturalGIS, http://www.naturalgis.pt/) and Lolita Bizzarri (Museo Regionale di Scienze Naturali della Valle d'Aosta, http://www.museoscienze.it/)for a specific task: manage, display and analyse photos obtained from photo-trapping (http://en.wikipedia.org/wiki/Camera_trap) surveys of wildlife. This doesn't mean that the plugin can't be used for other purposes: it is pretty flexible and the result of imported tagged and geo-tagged photos do integrate nicely with other QGIS tools.
 
-### **Requirements**
-
+### Requirements
 The tool is normal python plugin that can be installed trough the QGIS plugin installer/manager. The Geo-Tagging and Tagging capabilities rely on an external software called _exiftool_ (http://www.sno.phy.queensu.ca/~phil/exiftool/), freely available for all major platforms. On Ubuntu GNU/Linux "exiftool" is available by installing the package _libimage-exiftool-perl_.
 
-### **Configuring the plugin**
-
+### Configuring the plugin
 Once installed the plugin adds a new entry in the QGIS vector menu (called "Geotag and import photos") and a new toolbar with three icons as shortcuts for different tools:
 
 * GeoTag photos
@@ -18,9 +18,11 @@ Before starting geotagging and tagging photos is needed to tell the plugin where
 
 Open the **Vector -> Geotag and import photos -> Settings** menu and in the resulting dialog set the appropriate path to the folder where _exiftool_ is located
 
+![](https://raw.githubusercontent.com/NaturalGIS/geotag_and_import_photos/master/icons/config_win.png)
+
 **Note:** For MS Windows is suggested to download the standalone version (that do not requires any dependency and no installation at all) and then rename the executable to "exiftool.exe" to allow using its use from the command line. See: http://www.sno.phy.queensu.ca/~phil/exiftool/
 
-### **GeoTag photos**
+### GeoTag photos
 
 The tool recursively scan directories and sub-directories so it is not required to have all the photos in the same folder. Anyway all the photos in the same folder (and subfolders) will be tagged with the same coordinate.
 
@@ -36,7 +38,9 @@ When the "rename geotagged files" is selected the plugin makes a copy of the pho
 
 **progressivenumber:** self explanatory
 
-### **Tag photos**
+![](https://raw.githubusercontent.com/NaturalGIS/geotag_and_import_photos/master/icons/geotag.png)
+
+### Tag photos
 
 The plugin allows to write/rewrite into photos both standard **EXIF** tags and also custom tags.
 
@@ -93,7 +97,9 @@ Rationale:
 
 If a config file is specified in the "tag photos" dialog (1) then it will be used, and will override (2) if defined. If there is no local config file, then plugin will use global config from plugin settings. And finally, if there is no global config exiftool will use the config file available in the "home" directory, if exists.
 
-### **Import photos**
+![](https://raw.githubusercontent.com/NaturalGIS/geotag_and_import_photos/master/icons/tag.png)
+
+### Import photos
 
 The last tool is the one that allows the use to import geo-tagged photos as a point vector layer (in shapefile format) inside a QGIS project. The tool is pretty straightforward to use, as it is just necessary to specify the folder that contains the photos to be imported (the tool will scan also subfolders) and the name of to give to the resulting point vector layer.
 
@@ -108,12 +114,14 @@ along the process in the table of attributes of the resulting point vector layer
 
 Shapefiles column names are by format design always limited to 10 chars maximum, so while importing EXIF tags this can result in truncated names.
 
-### **Styling with QGIS**
+![](https://raw.githubusercontent.com/NaturalGIS/geotag_and_import_photos/master/icons/import.png)
+
+### Styling with QGIS
 
 All the imported photos that were tagged with the very same coordinate will render in QGIS as overlapped points. Applying a standard symbology would not be very useful as the points would be rendered as a cluster of overlapped symbols.
 
 Fortunately QGIS has two nice adavanced symbology renderers that are very handy in such situations: they are called the rule based renderer and the point displacement renderer. Please refer to the Quantum GIS user manual to see how to use such symbology modes and to obtain the best results.
 
-### **Integration with other QGIS tools**
+### Integration with other QGIS tools
 
 The result of the imported geotagged photos (a point vector layer) integrate nicely with other QGIS tools, like the EViS Event Viewer tool, or even with other third party tools like the Time Manager plugin.
