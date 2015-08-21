@@ -108,6 +108,8 @@ Interesting features of this tool:
 * It allows to append the results of the import to an already existing point vector layer
 * It allows to choose what tags to import from the photos: the imported tags will be used to populate the table of attributes of the resulting point vector layer
 
+![](https://raw.githubusercontent.com/NaturalGIS/geotag_and_import_photos/master/icons/at.png)
+
 along the process in the table of attributes of the resulting point vector layer will always be added two columns holding the absolute path and the filename of the imported photos
 
 **IMPORTANT**
